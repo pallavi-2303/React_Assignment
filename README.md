@@ -1,32 +1,55 @@
-# React + TypeScript + Vite
+# Invoice Creation - React Assignment
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive Invoice Creation Form built using React and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Customer selection using a dropdown
+- Displays selected customer details:
+  - Customer Name
+  - GSTIN
+  - Address
+- Invoice details:
+  - Invoice Number
+  - Invoice Date
+  - Due Date
+- Form validation using HTML form validation
+- Due Date cannot be before Invoice Date
+- Dynamic invoice items
+- Add and remove invoice items
+- Item validation:
+  - Item Name is required
+  - Quantity must be greater than 0
+  - Rate must be greater than 0
+- Automatic amount calculation
+- Grand Total calculation
+- Loading state while saving the invoice
+- Successful submission message
+- Invoice data stored in browser localStorage
+- Responsive UI using Tailwind CSS
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- Tailwind CSS
+- Vite
+- Browser LocalStorage
 
-## Expanding the Oxlint configuration
+## Project Structure
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+```text
+src/
+├── components/
+│   ├── CustomerSelect.jsx
+│   ├── CustomerDetails.jsx
+│   ├── InvoiceDetails.jsx
+│   └── InvoiceItems.jsx
+│
+├── data/
+│   └── customer.js
+│
+├── App.jsx
+├── App.css
+└── main.jsx
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
