@@ -1,12 +1,22 @@
 import { customers } from "../data/customer"
-function CustomerSelect({ selectedCustomer, onCustomerChange }) {
+function CustomerSelect({ selectedCustomer, setSelectedCustomer}) {
+  const handleChange = (e) => {
+    const customerId = Number(e.target.value);
+
+    const customer = customers.find(
+      (customer) => customer.id === customerId
+    );
+
+    setSelectedCustomer(customer || null);
+  };
+
   return (
     <div className="rounded-xl bg-white p-6 shadow-sm">
       <h2 className="mb-4 text-lg font-semibold">Customer</h2>
       <label className="mb-2 block text-sm font-medium">Select Customer</label>
       <select
-      value={selectedCustomer}
-      onChange={(e)=>setSelectedCustomer(e.target.value)}
+      value={selectedCustomer?.id || ""}
+        onChange={handleChange}
       required
       className="w-full rounded-lg border border-gray-300 px-3 py-2">
         <option value="">Select Customer</option>

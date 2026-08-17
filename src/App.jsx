@@ -5,7 +5,7 @@ import CustomerDetails from "./components/CustomerDetails";
 import InvoiceDetails from "./components/InvoiceDetails";
 import InvoiceItems from "./components/InvoiceItems";
 function App() {
-  const [selectedCustomer, setSelectedCustomer] = useState("");
+  const [selectedCustomer, setSelectedCustomer] = useState(null);
   const [invoice, setInvoice] = useState({
     invoiceNumber: "",
     invoiceDate: "",
@@ -23,7 +23,7 @@ function App() {
   const [isSaved, setIsSaved] = useState(false);
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form is valid!");
+     console.log("Form is valid!");
     setIsSubmitting(true);
     setIsSaved(false);
     const invoiceData = {
@@ -57,10 +57,14 @@ function App() {
             selectedCustomer={selectedCustomer}
             setSelectedCustomer={setSelectedCustomer}
           />
-          <CustomerDetails selectedCustomer={selectedCustomer} />
+          <CustomerDetails customer={selectedCustomer} />
 
-          <InvoiceDetails invoice={invoice} setInvoice={setInvoice} />
-          <InvoiceItems items={items} setItems={setItems} />
+          <InvoiceDetails
+            invoice={invoice}
+            setInvoice={setInvoice}
+
+          />
+          <InvoiceItems items={items} setItems={setItems}  />
           {isSaved && (
             <div className="rounded-lg border border-green-200 bg-green-50 p-4 text-sm font-medium text-green-700">
               Invoice saved successfully!
